@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Система розрахунку складу палива</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Аналізатор складу палива</h1>
+            <nav>
+                <a href="/" class="active">Тверде паливо</a>
+                <a href="/mazut">Мазут</a>
+            </nav>
+        </header>
+
+        <section class="form-section">
+            <form method="POST">
+                <div class="grid-inputs">
+                    <label>H, % <input type="number" step="0.01" name="H" required></label>
+                    <label>C, % <input type="number" step="0.01" name="C" required></label>
+                    <label>S, % <input type="number" step="0.01" name="S" required></label>
+                    <label>N, % <input type="number" step="0.01" name="N" required></label>
+                    <label>O, % <input type="number" step="0.01" name="O" required></label>
+                    <label>W, % <input type="number" step="0.01" name="W" required></label>
+                    <label>A, % <input type="number" step="0.01" name="A" required></label>
+                </div>
+                <button type="submit">Виконати розрахунок</button>
+            </form>
+        </section>
+
+        {{ if .In.C }}
+        <section class="results">
+            <h2>Результати аналізу</h2>
+            <div class="info-box">
+                <p>Коефіцієнт (робоча -> суха): <strong>{{ printf "%.4f" .K1 }}</strong></p>
+                <p>Коефіцієнт (робоча -> горюча): <strong>{{ printf "%.4f" .K2 }}</strong></p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Елемент</th>
+                        <th>Суха маса (%)</th>
+                        <th>Горюча маса (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Водень (H)</td><td>{{ printf "%.2f" .Dry.H }}</td><td>{{ printf "%.2f" .Comb.H }}</td></tr>
+                    <tr><td>Вуглець (C)</td><td>{{ printf "%.2f" .Dry.C }}</td><td>{{ printf "%.2f" .Comb.C }}</td></tr>
+                    <tr><td>Сірка (S)</td><td>{{ printf "%.2f" .Dry.S }}</td><td>{{ printf "%.2f" .Comb.S }}</td></tr>
+                    <tr><td>Азот (N)</td><td>{{ printf "%.2f" .Dry.N }}</td><td>{{ printf "%.2f" .Comb.N }}</td></tr>
+                    <tr><td>Кисень (O)</td><td>{{ printf "%.2f" .Dry.O }}</td><td>{{ printf "%.2f" .Comb.O }}</td></tr>
+                    <tr><td>Зола (A)</td><td>{{ printf "%.2f" .Dry.A }}</td><td>—</td></tr>
+                </tbody>
+            </table>
+
+            <div class="heat-results">
+                <h3>Теплота згоряння (МДж/кг)</h3>
+                <ul>
+                    <li>Робоча: <strong>{{ printf "%.4f" .Qp }}</strong></li>
+                    <li>Суха: <strong>{{ printf "%.4f" .Qd }}</strong></li>
+                    <li>Горюча: <strong>{{ printf "%.4f" .Qdaf }}</strong></li>
+                </ul>
+            </div>
+        </section>
+        {{ end }}
+    </div>
+</body>
+</html>

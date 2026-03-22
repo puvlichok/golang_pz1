@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Розрахунок характеристик мазуту</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Параметри мазуту</h1>
+            <nav>
+                <a href="/">Тверде паливо</a>
+                <a href="/mazut" class="active">Мазут</a>
+            </nav>
+        </header>
+
+        <form method="POST" class="styled-form">
+            <div class="input-row">
+                <label>C (%) <input type="text" name="C" required></label>
+                <label>H (%) <input type="text" name="H" required></label>
+            </div>
+            <div class="input-row">
+                <label>O (%) <input type="text" name="O" required></label>
+                <label>S (%) <input type="text" name="S" required></label>
+            </div>
+            <label>V (мг/кг) <input type="text" name="V" required></label>
+            <div class="input-row">
+                <label>W (%) <input type="text" name="W" required></label>
+                <label>A (%) <input type="text" name="A" required></label>
+            </div>
+            <label>Qdaf (МДж/кг) <input type="text" name="Qdaf" required></label>
+            <button type="submit">Обробити дані</button>
+        </form>
+
+        {{ if .In.C }}
+        <div class="output-card">
+            <h2>Перерахунок на робочу масу</h2>
+            <ul class="result-list">
+                <li><span>Вуглець:</span> <strong>{{ printf "%.2f" .Out.C }}%</strong></li>
+                <li><span>Водень:</span> <strong>{{ printf "%.2f" .Out.H }}%</strong></li>
+                <li><span>Кисень:</span> <strong>{{ printf "%.2f" .Out.O }}%</strong></li>
+                <li><span>Сірка:</span> <strong>{{ printf "%.2f" .Out.S }}%</strong></li>
+                <li><span>Ванадій:</span> <strong>{{ printf "%.2f" .Out.V }} мг/кг</strong></li>
+                <li><span>Зольність:</span> <strong>{{ printf "%.2f" .Out.A }}%</strong></li>
+                <li><span>Вологість:</span> <strong>{{ printf "%.2f" .Out.W }}%</strong></li>
+            </ul>
+            <div class="final-q">
+                <p>Нижча теплота згоряння (робоча):</p>
+                <span class="highlight">{{ printf "%.2f" .Heat }} МДж/кг</span>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</body>
+</html>
